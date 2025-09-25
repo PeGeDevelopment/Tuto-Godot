@@ -1,0 +1,126 @@
+[gd_scene load_steps=17 format=3 uid="uid://dsektq65t6vl6"]
+
+[ext_resource type="Script" uid="uid://dxuq3bubjhqym" path="res://player.gd" id="1_1r2qp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_imsr8"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_1r2qp"]
+sky_material = SubResource("ProceduralSkyMaterial_imsr8")
+
+[sub_resource type="Environment" id="Environment_37cba"]
+background_mode = 2
+sky = SubResource("Sky_1r2qp")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_imsr8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1r2qp"]
+seamless = true
+noise = SubResource("FastNoiseLite_imsr8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37cba"]
+albedo_color = Color(0.3902, 0.303571, 0.214407, 1)
+albedo_texture = SubResource("NoiseTexture2D_1r2qp")
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_okr57"]
+material = SubResource("StandardMaterial3D_37cba")
+size = Vector2(20, 20)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_imsr8"]
+points = PackedVector3Array(-10, 0, -10, -10, 0, 10, 10, 0, -10, 10, 0, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wpmde"]
+size = Vector3(0.5, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75jtg"]
+albedo_color = Color(0.297557, 0.282004, 0.268589, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0v44q"]
+top_radius = 1.0
+bottom_radius = 1.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_nwnue"]
+left_to_right = 1.0
+size = Vector3(4, 2, 4)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_okr57"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g35hr"]
+size = Vector3(0.6, 0.5, 0.5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_imsr8"]
+
+[node name="SceneTuto" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_37cba")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 7.39075, -6.42274)
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_okr57")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_imsr8")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
+use_collision = true
+collision_layer = 3
+mesh = SubResource("BoxMesh_wpmde")
+material = SubResource("StandardMaterial3D_75jtg")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -0.5, 0, 1, 0, 1, 0, -2.18557e-08, 3, 1, -4)
+use_collision = true
+collision_layer = 3
+mesh = SubResource("BoxMesh_wpmde")
+material = SubResource("StandardMaterial3D_75jtg")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 1, 4)
+use_collision = true
+collision_layer = 3
+mesh = SubResource("CylinderMesh_0v44q")
+material = SubResource("StandardMaterial3D_75jtg")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="."]
+transform = Transform3D(0.866025, 0, -0.25, 0, 1, 0, 0.5, 0, 0.433013, -4, 1, 3)
+use_collision = true
+collision_layer = 3
+mesh = SubResource("PrismMesh_nwnue")
+material = SubResource("StandardMaterial3D_75jtg")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("1_1r2qp")
+
+[node name="Player_mesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_okr57")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Player_mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.264606, 0.318234)
+mesh = SubResource("BoxMesh_g35hr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_imsr8")
+
+[node name="CamPivot" type="Node3D" parent="Player"]
+top_level = true
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CamPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_mask = 2
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/CamPivot/SpringArm3D"]
