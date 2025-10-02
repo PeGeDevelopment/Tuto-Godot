@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://brepusci0v4l8"]
+
+[ext_resource type="Script" uid="uid://dxuq3bubjhqym" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bphgovdf8l8gd" path="res://rigged_test.tscn" id="2_onrkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_imsr8"]
+radius = 0.293711
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_imsr8")
+
+[node name="CamPivot" type="Node3D" parent="."]
+top_level = true
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CamPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_mask = 2
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CamPivot/SpringArm3D"]
+
+[node name="Rigged_test" parent="." instance=ExtResource("2_onrkg")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)

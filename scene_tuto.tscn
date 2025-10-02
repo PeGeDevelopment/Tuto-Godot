@@ -1,6 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://dsektq65t6vl6"]
+[gd_scene load_steps=14 format=3 uid="uid://dsektq65t6vl6"]
 
-[ext_resource type="Script" uid="uid://dxuq3bubjhqym" path="res://player.gd" id="1_1r2qp"]
+[ext_resource type="PackedScene" uid="uid://brepusci0v4l8" path="res://player.tscn" id="1_1r2qp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_imsr8"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -47,13 +47,6 @@ bottom_radius = 1.0
 left_to_right = 1.0
 size = Vector3(4, 2, 4)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_okr57"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_g35hr"]
-size = Vector3(0.6, 0.5, 0.5)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_imsr8"]
-
 [node name="SceneTuto" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -99,28 +92,4 @@ collision_layer = 3
 mesh = SubResource("PrismMesh_nwnue")
 material = SubResource("StandardMaterial3D_75jtg")
 
-[node name="Player" type="CharacterBody3D" parent="."]
-script = ExtResource("1_1r2qp")
-
-[node name="Player_mesh" type="MeshInstance3D" parent="Player"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_okr57")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Player_mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.264606, 0.318234)
-mesh = SubResource("BoxMesh_g35hr")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_imsr8")
-
-[node name="CamPivot" type="Node3D" parent="Player"]
-top_level = true
-
-[node name="SpringArm3D" type="SpringArm3D" parent="Player/CamPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-collision_mask = 2
-spring_length = 3.0
-
-[node name="Camera3D" type="Camera3D" parent="Player/CamPivot/SpringArm3D"]
+[node name="Player" parent="." instance=ExtResource("1_1r2qp")]
