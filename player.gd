@@ -1,9 +1,13 @@
 extends CharacterBody3D
 
 @onready var cam_pivot := $CamPivot
+@onready var anim_player:AnimationPlayer = $Test.get_node("AnimationPlayer")
 
 @export var speed = 5.0
 @export var jump_velocity = 4.5
+
+func _ready() -> void:
+	anim_player.play("Walk")
 
 func _process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):

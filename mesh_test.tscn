@@ -1,0 +1,251 @@
+[gd_scene load_steps=32 format=3 uid="uid://cbi1hpnkdd5yk"]
+
+[ext_resource type="PackedScene" uid="uid://wope1kxvwvu2" path="res://Mesh/Characters/Test/Test.glb" id="1_x314v"]
+[ext_resource type="Texture2D" uid="uid://ddirrif2ogmbg" path="res://Mesh/Characters/Test/Test__10.png" id="2_0vn07"]
+[ext_resource type="Material" uid="uid://di0t0fprq4orh" path="res://outline.tres" id="3_6uidc"]
+[ext_resource type="Texture2D" uid="uid://cpnt5niy1ua1f" path="res://Mesh/Characters/Test/Test__12.png" id="4_c83tc"]
+[ext_resource type="Texture2D" uid="uid://c0risdo5bemws" path="res://Mesh/Characters/Test/Test__13.png" id="5_d5qpg"]
+[ext_resource type="Texture2D" uid="uid://c4v1yd1f6i6pt" path="res://Mesh/Characters/Test/Test__14.png" id="6_4pt5n"]
+[ext_resource type="Texture2D" uid="uid://dntwb3pbx38fn" path="res://Mesh/Characters/Test/Test__15.png" id="7_utx4g"]
+[ext_resource type="Texture2D" uid="uid://bfb16mtc8nr78" path="res://Mesh/Characters/Test/Test__16.png" id="8_svb45"]
+[ext_resource type="Texture2D" uid="uid://b4i2p4exg3hhe" path="res://Mesh/Characters/Test/Test__17.png" id="9_d7r43"]
+[ext_resource type="Texture2D" uid="uid://ct7o6m7nvh5h3" path="res://Mesh/Characters/Test/Test__01.png" id="10_a68ev"]
+[ext_resource type="Texture2D" uid="uid://dvi14x8fkmxhn" path="res://Mesh/Characters/Test/Test__02.png" id="11_6vg36"]
+[ext_resource type="Texture2D" uid="uid://cjxvif5ummo7d" path="res://Mesh/Characters/Test/Test__04.png" id="12_v7ph4"]
+[ext_resource type="Texture2D" uid="uid://k68qb4ospxks" path="res://Mesh/Characters/Test/Test__06.png" id="13_6in6p"]
+[ext_resource type="Texture2D" uid="uid://cgbvgk0afkpdg" path="res://Mesh/Characters/Test/Test__07.png" id="14_amgy4"]
+[ext_resource type="Texture2D" uid="uid://c0w7xw3hpo2so" path="res://Mesh/Characters/Test/Test__09.png" id="15_ggpoa"]
+[ext_resource type="Texture2D" uid="uid://cmtjxjlc0u7fv" path="res://Mesh/Characters/Test/Test__19.png" id="16_7jqra"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ack60"]
+resource_name = "N00_000_00_Body_00_SKIN (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 3
+albedo_texture = ExtResource("2_0vn07")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grsg8"]
+resource_name = "N00_007_01_Tops_01_CLOTH_01 (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("4_c83tc")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gxabq"]
+resource_name = "N00_007_01_Tops_01_CLOTH_02 (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("5_d5qpg")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vvnq"]
+resource_name = "N00_007_01_Tops_01_CLOTH_03 (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("6_4pt5n")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8btu"]
+resource_name = "N00_000_00_HairBack_00_HAIR (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 3
+albedo_texture = ExtResource("7_utx4g")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srhlh"]
+resource_name = "N00_007_01_Tops_01_CLOTH_04 (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("8_svb45")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjfa7"]
+resource_name = "N00_001_02_Bottoms_01_CLOTH (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("9_d7r43")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v613y"]
+resource_name = "N00_001_02_Bottoms_01_CLOTH (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("9_d7r43")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05x71"]
+resource_name = "N00_000_00_FaceMouth_00_FACE (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 3
+albedo_texture = ExtResource("10_a68ev")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ip43l"]
+resource_name = "N00_000_00_EyeIris_00_EYE (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 4
+diffuse_mode = 3
+albedo_texture = ExtResource("11_6vg36")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgw6y"]
+resource_name = "N00_000_00_Face_00_SKIN (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("12_v7ph4")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jf3at"]
+resource_name = "N00_000_00_EyeWhite_00_EYE (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 3
+albedo_texture = ExtResource("13_6in6p")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tali1"]
+resource_name = "N00_000_00_FaceBrow_00_FACE (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("14_amgy4")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1vwx"]
+resource_name = "N00_000_00_FaceEyeline_00_FACE (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("15_ggpoa")
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naev2"]
+resource_name = "N00_000_Hair_00_HAIR (Instance)"
+next_pass = ExtResource("3_6uidc")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("16_7jqra")
+roughness = 0.0
+
+[node name="Test" instance=ExtResource("1_x314v")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/0/position = Vector3(-0.278101, -2.11227, -103.101)
+bones/0/rotation = Quaternion(-0.707855, 0.0340956, -0.0899959, 0.699771)
+bones/1/rotation = Quaternion(0.0704508, -0.00594802, 0.0291456, 0.997072)
+bones/2/rotation = Quaternion(0.0143016, -0.0192151, 0.00897791, 0.999673)
+bones/3/rotation = Quaternion(-0.0255501, -0.0195256, 0.0046007, 0.999472)
+bones/4/rotation = Quaternion(-0.0772695, -0.01068, -0.00778315, 0.996923)
+bones/5/rotation = Quaternion(-0.0118595, -0.033483, 0.00310017, 0.999364)
+bones/7/rotation = Quaternion(0.68164, 0.384783, -0.404947, 0.472575)
+bones/8/position = Vector3(4.63079e-06, 11.3222, -1.35941e-06)
+bones/8/rotation = Quaternion(0.499302, -0.00735684, 0.0201592, 0.866162)
+bones/9/position = Vector3(1.42572e-08, 24.1615, -1.49874e-06)
+bones/9/rotation = Quaternion(-0.0395614, 0.00155693, 0.309026, 0.950229)
+bones/10/rotation = Quaternion(-0.0317421, 0.125187, 0.176264, 0.975834)
+bones/11/position = Vector3(-2.29836, 2.54237, 0.321831)
+bones/11/rotation = Quaternion(0.100885, 0.362805, 0.194494, 0.905741)
+bones/12/position = Vector3(0.272537, 2.74034, 4.73428e-07)
+bones/12/rotation = Quaternion(0.0604023, -0.19026, -0.143516, 0.969307)
+bones/13/position = Vector3(-0.208552, 3.20422, 9.04006e-06)
+bones/13/rotation = Quaternion(0.0182893, 0.0984139, 0.0858602, 0.991266)
+bones/15/position = Vector3(-1.47264e-05, 9.40055, -0.0103574)
+bones/15/rotation = Quaternion(-0.0337572, 0.0035185, -0.0393167, 0.99865)
+bones/16/position = Vector3(-0.0318743, 2.25382, 7.42337e-06)
+bones/16/rotation = Quaternion(0.147084, 0.000545324, -0.0143354, 0.98902)
+bones/17/position = Vector3(-0.0318238, 2.1142, 8.73838e-06)
+bones/17/rotation = Quaternion(0.0336256, -0.000768817, 0.0325658, 0.998904)
+bones/18/position = Vector3(-2.31092, 1.72395, -0.0355673)
+bones/19/rotation = Quaternion(0.619351, -0.364357, 0.549118, 0.426752)
+bones/20/position = Vector3(-2.11529e-06, 11.3222, -1.92089e-06)
+bones/20/rotation = Quaternion(0.476691, -0.128285, 0.100235, 0.863864)
+bones/21/position = Vector3(4.17978e-06, 24.1601, -2.0376e-06)
+bones/21/rotation = Quaternion(-0.0357855, -0.00139471, -0.277673, 0.960008)
+bones/22/position = Vector3(1.43306e-06, 20.1719, 8.98362e-07)
+bones/22/rotation = Quaternion(0.0443494, -0.192104, -0.0680549, 0.978007)
+bones/23/position = Vector3(2.53013, 2.68657, 0.348406)
+bones/23/rotation = Quaternion(0.0941859, -0.221298, -0.199085, 0.950011)
+bones/24/position = Vector3(-0.182205, 2.95985, -4.30479e-06)
+bones/24/rotation = Quaternion(-0.0611541, -0.0806226, 0.137741, 0.985286)
+bones/25/position = Vector3(0.0917222, 3.12224, -2.17346e-06)
+bones/25/rotation = Quaternion(-0.00849641, 0.0888269, -0.124552, 0.988193)
+bones/27/position = Vector3(2.9063e-06, 9.38383, -0.00759523)
+bones/27/rotation = Quaternion(0.09268, 0.00762928, -0.0129569, 0.995582)
+bones/28/position = Vector3(0.00522208, 2.31666, 1.17586e-05)
+bones/28/rotation = Quaternion(0.232534, 0.000642611, 0.0162229, 0.972453)
+bones/29/position = Vector3(0.0122092, 2.10623, 2.02468e-06)
+bones/29/rotation = Quaternion(0.15153, 0.00292835, -0.0143563, 0.988344)
+bones/30/position = Vector3(2.48763, 2.00957, 0.00709189)
+bones/31/rotation = Quaternion(-0.00185623, 0.216119, 0.975934, -0.0290163)
+bones/32/rotation = Quaternion(-0.557269, 0.0158883, 0.057631, 0.828178)
+bones/33/rotation = Quaternion(0.483925, -0.0151786, -0.00338552, 0.874972)
+bones/34/rotation = Quaternion(0.290261, -0.0373518, 0.0100529, 0.956166)
+bones/36/rotation = Quaternion(-0.106046, 0.087196, 0.986666, -0.0874185)
+bones/37/rotation = Quaternion(-0.176665, -0.0149579, -0.00959465, 0.984111)
+bones/38/rotation = Quaternion(0.554695, 0.030081, -0.0628331, 0.829132)
+bones/39/rotation = Quaternion(0.307198, 0.0353673, -0.00923256, 0.950943)
+
+[node name="Body" parent="Armature/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_ack60")
+surface_material_override/1 = SubResource("StandardMaterial3D_grsg8")
+surface_material_override/2 = SubResource("StandardMaterial3D_gxabq")
+surface_material_override/3 = SubResource("StandardMaterial3D_5vvnq")
+surface_material_override/4 = SubResource("StandardMaterial3D_f8btu")
+surface_material_override/5 = SubResource("StandardMaterial3D_srhlh")
+surface_material_override/6 = SubResource("StandardMaterial3D_pjfa7")
+surface_material_override/7 = SubResource("StandardMaterial3D_v613y")
+
+[node name="Face" parent="Armature/Skeleton3D" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_05x71")
+surface_material_override/1 = SubResource("StandardMaterial3D_ip43l")
+surface_material_override/2 = SubResource("StandardMaterial3D_hgw6y")
+surface_material_override/3 = SubResource("StandardMaterial3D_jf3at")
+surface_material_override/4 = SubResource("StandardMaterial3D_tali1")
+surface_material_override/5 = SubResource("StandardMaterial3D_b1vwx")
+
+[node name="Hair" parent="Armature/Skeleton3D" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_naev2")
