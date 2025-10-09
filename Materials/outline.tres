@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://di0t0fprq4orh"]
 
-[ext_resource type="Shader" uid="uid://n2li7e7jfggo" path="res://mesh_test.gdshader" id="1_6lusg"]
+[ext_resource type="Shader" uid="uid://n2li7e7jfggo" path="res://Materials/mesh_test.gdshader" id="1_6lusg"]
 
 [resource]
 render_priority = 0

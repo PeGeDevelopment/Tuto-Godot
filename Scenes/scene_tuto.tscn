@@ -1,6 +1,6 @@
 [gd_scene load_steps=14 format=3 uid="uid://dsektq65t6vl6"]
 
-[ext_resource type="PackedScene" uid="uid://c7ggi8g1lkfw5" path="res://player.tscn" id="1_1r2qp"]
+[ext_resource type="PackedScene" uid="uid://c7ggi8g1lkfw5" path="res://Scenes/player.tscn" id="1_n70fw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_imsr8"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -92,4 +92,4 @@ collision_layer = 3
 mesh = SubResource("PrismMesh_nwnue")
 material = SubResource("StandardMaterial3D_75jtg")
 
-[node name="Player" parent="." instance=ExtResource("1_1r2qp")]
+[node name="Player" parent="." instance=ExtResource("1_n70fw")]

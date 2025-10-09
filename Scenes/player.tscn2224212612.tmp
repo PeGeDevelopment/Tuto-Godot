@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7ggi8g1lkfw5"]
+
+[ext_resource type="Script" uid="uid://dxuq3bubjhqym" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://cbi1hpnkdd5yk" path="res://Scenes/mesh_test.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://dxmcatd0y6dx8" path="res://Scripts/state_machine.gd" id="3_vgqql"]
+[ext_resource type="Script" uid="uid://rt11y58r87t3" path="res://Scripts/state.gd" id="4_fkybt"]
+[ext_resource type="Script" uid="uid://bebwldleey248" path="res://Scripts/walk.gd" id="5_fkybt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_okr57"]
+radius = 0.320084
+height = 2.00891
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_okr57")
+
+[node name="CamPivot" type="Node3D" parent="."]
+top_level = true
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CamPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_mask = 2
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CamPivot/SpringArm3D"]
+
+[node name="Test" parent="." instance=ExtResource("2_onrkg")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_vgqql")
+metadata/_custom_type_script = "uid://dxmcatd0y6dx8"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("5_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"
+
+[node name="Start_Jump" type="Node" parent="StateMachine"]
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"
+
+[node name="Idle_Jump" type="Node" parent="StateMachine"]
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"
+
+[node name="Turn_Left" type="Node" parent="StateMachine"]
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"
+
+[node name="Turn_Right" type="Node" parent="StateMachine"]
+script = ExtResource("4_fkybt")
+metadata/_custom_type_script = "uid://rt11y58r87t3"

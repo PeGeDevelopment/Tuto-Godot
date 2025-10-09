@@ -1,0 +1,49 @@
+extends Node3D
+class_name StateMachine
+
+var current_state : Object = null : set = set_state, get = get_state
+var previous_state : Object = null : get = get_previous_state
+
+signal state_changed(state)
+
+func set_state(state) -> void:
+	if state is String:
+		state = get_node_or_null(state)
+	
+	if state == current_state:
+		return
+	
+	if current_state != null:
+		current_state.exit_state()
+	
+	previous_state = current_state
+	current_state = state
+	if current_state != null:
+		current_state.enter_state()
+	
+	emit_signal("state_changed", state)
+
+func get_state() -> Node:
+	return current_state
+
+func get_state_name() -> String:
+	return current_state.name
+
+func get_previous_state() -> Node:
+	return previous_state
+
+func _ready() -> void:
+	set_state(get_child(0))
+
+func _physics_process(delta) -> void:
+	if current_state != null:
+		current_state.update(delta)
+
+func enter_state() -> void:
+	set_to_default_state()
+
+func exit_state() -> void:
+	set_state(null)
+
+func set_to_default_state() -> void:
+	set_state(get_child(0))
