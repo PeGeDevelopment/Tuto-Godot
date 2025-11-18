@@ -21,10 +21,9 @@ var input_rot: float:
 func _process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		cam_pivot.rotation = lerp(cam_pivot.rotation, rotation, 0.3)
+		cam_pivot.rotation = lerp(cam_pivot.rotation, Vector3.ZERO, 0.3)
 	if Input.is_physical_key_pressed(KEY_ESCAPE):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	cam_pivot.position = position
 	var current_rot = get_quaternion()
 	velocity.x = (current_rot.normalized() * anim_tree.get_root_motion_position() / delta).x
 	velocity.z = (current_rot.normalized() * anim_tree.get_root_motion_position() / delta).z
@@ -43,7 +42,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		cam_pivot.rotation.y += event.relative.x / 1000
 		cam_pivot.rotation.x -= event.relative.y / 1000
-		cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -1, 0.5)
+		cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -0.5, 0.5)
+		cam_pivot.rotation.y = clamp(cam_pivot.rotation.y, -0.5, 0.5)
 
 func jump() -> void:
 	is_jumping = true
