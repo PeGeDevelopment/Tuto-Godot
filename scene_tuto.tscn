@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://dsektq65t6vl6"]
+[gd_scene load_steps=15 format=3 uid="uid://dsektq65t6vl6"]
 
 [ext_resource type="PackedScene" uid="uid://c7ggi8g1lkfw5" path="res://player.tscn" id="1_1r2qp"]
+[ext_resource type="Script" uid="uid://hjc82bt6gil6" path="res://Script/scene_tuto.gd" id="1_37cba"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_imsr8"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -48,6 +49,7 @@ left_to_right = 1.0
 size = Vector3(4, 2, 4)
 
 [node name="SceneTuto" type="Node3D"]
+script = ExtResource("1_37cba")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_37cba")
