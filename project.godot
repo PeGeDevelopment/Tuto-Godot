@@ -23,6 +23,11 @@ Data="*res://Script/Data.gd"
 
 project/assembly_name="Tuto"
 
+[gui]
+
+theme/custom="uid://cjdrv13xl7rqv"
+theme/custom_font="uid://byax8cdr63kxk"
+
 [input]
 
 run={

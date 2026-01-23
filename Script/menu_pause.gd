@@ -6,6 +6,14 @@ extends CanvasLayer
 @onready var hp_label: Label = $Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HpLabel
 @onready var atk_label: Label = $Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/AtkLabel
 @onready var def_label: Label = $Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/DefLabel
+@onready var stats_container: MarginContainer = $Panel/MarginContainer
+@onready var inventory_container: MarginContainer = $Panel/MarginContainer2
+@onready var options_container: MarginContainer = $Panel/MarginContainer3
+@onready var tab_dict:= {
+	0:stats_container,
+	1:inventory_container,
+	2:options_container,
+}
 
 var player:PlayerData
 var tween: Tween
@@ -35,3 +43,11 @@ func _update_values() -> void:
 	hp_label.text = hp_text
 	atk_label.text = str(player.params[Data.PARAMS.Atk])
 	def_label.text = str(player.params[Data.PARAMS.Def])
+
+
+func _on_tab_bar_tab_clicked(tab: int) -> void:
+	for index:int in tab_dict.keys():
+		if index == tab:
+			tab_dict[index].show()
+		else:
+			tab_dict[index].hide()

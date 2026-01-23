@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://l0vple4yhh0y"]
+[gd_scene load_steps=7 format=3 uid="uid://l0vple4yhh0y"]
 
 [ext_resource type="Script" uid="uid://dtutuyjooddi0" path="res://Script/menu_pause.gd" id="1_i1muu"]
+[ext_resource type="Texture2D" uid="uid://bkfqqc665mijv" path="res://2d_graphics/UI/Chest.png" id="2_ldwhp"]
+[ext_resource type="Texture2D" uid="uid://bb4uekripl8ch" path="res://2d_graphics/UI/Coin.png" id="3_ox8by"]
+[ext_resource type="Texture2D" uid="uid://dtec3exki2sdk" path="res://2d_graphics/UI/Coins.png" id="4_3orlq"]
+[ext_resource type="Texture2D" uid="uid://s1w1lp8ku8n6" path="res://2d_graphics/UI/Chest2.png" id="5_47jkh"]
+[ext_resource type="Texture2D" uid="uid://cg8u1x7p4xvv6" path="res://2d_graphics/UI/bag.png" id="6_ybabb"]
 
 [node name="Menu_Pause" type="CanvasLayer"]
 process_mode = 2
@@ -20,11 +25,25 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(360, 180)
 
+[node name="TabBar" type="TabBar" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 65.0
+grow_horizontal = 2
+current_tab = 0
+tab_alignment = 1
+tab_count = 3
+tab_0/title = "Stats"
+tab_1/title = "Inventory"
+tab_2/title = "Options"
+
 [node name="MarginContainer" type="MarginContainer" parent="Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 24
@@ -62,3 +81,66 @@ size_flags_vertical = 6
 [node name="DefLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 6
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ItemList" type="ItemList" parent="Panel/MarginContainer2"]
+layout_mode = 2
+item_count = 6
+max_columns = 5
+same_column_width = true
+fixed_icon_size = Vector2i(64, 64)
+item_0/icon = ExtResource("2_ldwhp")
+item_1/icon = ExtResource("3_ox8by")
+item_2/icon = ExtResource("4_3orlq")
+item_3/icon = ExtResource("5_47jkh")
+item_4/icon = ExtResource("6_ybabb")
+item_5/icon = ExtResource("5_47jkh")
+
+[node name="MarginContainer3" type="MarginContainer" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -100.0
+offset_right = 92.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer3"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Panel/MarginContainer3/VBoxContainer"]
+layout_mode = 2
+text = "Control"
+
+[node name="Button2" type="Button" parent="Panel/MarginContainer3/VBoxContainer"]
+layout_mode = 2
+text = "Langage"
+
+[node name="Button3" type="Button" parent="Panel/MarginContainer3/VBoxContainer"]
+layout_mode = 2
+text = "Graphics"
+
+[connection signal="tab_clicked" from="Panel/TabBar" to="." method="_on_tab_bar_tab_clicked"]
